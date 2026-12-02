@@ -1,0 +1,48 @@
+html {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+table {
+  border-collapse: collapse;
+  letter-spacing: 1px;
+  font-size: .8rem;
+}
+
+caption {
+  caption-side: bottom;
+  font-size: xx-small;
+}
+
+th, td {
+  padding: .5rem;
+}
+
+th[scope="colgroup"] {
+  background-color: black;
+  color: white;
+  height: 2.5rem;
+}
+
+th[scope="col"] {
+  background-color: rgb(68, 68, 68);
+  color: white;
+} 
+
+tbody tr:nth-child(even) {
+  background-color:aqua;
+}
+
+th:empty {
+  background-color: black;
+}
+
+tbody td {
+  border: 1px solid rgb(189, 187, 187);
+  font-size: 17px;
+}
+
+/* focuses on the body td but not the 1st column */
+tbody td:not(:first-child) {
+  font-size: 1rem;
+}
+

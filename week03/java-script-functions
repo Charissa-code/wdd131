@@ -1,0 +1,18 @@
+let firstName = "Antonia";
+let lastName = "Francesca";
+
+// function declaration
+function fullName(first, last) {
+  return `${first} ${last}`;  //string contcatenation
+}
+
+//anonymous function expression
+const fullName = function (first, last) {
+  return `${first} ${last}`;
+}
+
+//arrow function expression
+const fullName = (first, last) => `${first} ${last}`;
+
+//Write an expression that calls the fullName function declaration and writes a result to an existing HTML element's text node with the ID of fullName
+document.querySelector('#fullName').textContent = fullName(firstName, lastName);

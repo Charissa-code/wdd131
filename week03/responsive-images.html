@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Images</title>
+</head>
+<body>
+  <!-- main>div.hero>picture>source:media*2+img  (tab) -->
+  <main>  
+    <div class="hero">
+      <picture>
+        <source media="(min-width:1000px )" srcset="images/dallas-temple-webp-lg.webp">
+        <source media="(min-width:500px )" srcset="images/dallas-temple-webp-md.webp">
+        <img src="images/dallas-temple-webp.webp" alt="Dallas Texas Temple" width="1500" height="750">
+      </picture>
+    </div>
+  </main>
+
+  
+</body>
+</html>

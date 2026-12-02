@@ -1,0 +1,18 @@
+//The switch is newer to me so I had to ask AI for clarification. Here is a screenshot of the example in the reading material from last week. This is how it was explained. Switch runs top to bottom and uses strict equal to "===" evaluation to compare.
+
+let day = 3;     //(we are looking for the day that is assigned 3)
+switch (day) {
+  case 1: console.log('Monday');     //(if case "1" is strictly === to "3" then print it. If not or else if, skip it and go to the next one.)
+    break;      //(If 1===3 then stop here)
+  case 2:
+    console.log('Tuesday');    //("else if" case "2" is strictly === to "3" then print it. If not or else if, skip it and go to the next one.)
+    break;            //(else if 2===3 then stop here)
+  case 3:
+    console.log('Wednesday');      //("else if" case "3" is strictly === to "3" then print it. If not or else if, skip it and go to the next one.)
+    break;                //(If 3===3 then stop here)
+  default:
+    console.log('Another day'); //("else" none of these are true then print “Another day”)
+}
+ //Claude- Right, so think of if, else if, and else as a chain of questions asked in order. The first one that’s true wins, and else catches everything left over. That makes it the right choice when your conditions are different kinds of checks, like “is the score above 90”, then “is it above 80”, or when you mix in things like && and ||.
+
+//A switch is neater when you’re checking just one variable against several exact values, like a day name or a menu choice. Its default plays the same role as else.

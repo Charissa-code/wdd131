@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-US">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Object-oriented JavaScript example</title>
+  </head>
+
+  <body>
+    <p>
+      This example requires you to enter commands in your browser's JavaScript
+      console (see
+      <a
+        href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Tools_and_setup/What_are_browser_developer_tools">What
+        are browser developer tools</a>
+      for more information).
+    </p>
+
+    <script>
+      const person = {
+          name: {
+            first: "Bob",
+            last: "Smith",
+          },
+          age: 32,
+          bio: function () {
+            console.log(`${this.name.first} ${this.name.last} is ${this.age} years old.`);
+          },
+          introduceSelf: function () {
+            console.log(`Hi! I'm ${this.name.first}.`);
+          },
+        };
+        const myDataName = "height";
+        const myDataValue = "1.75m";
+        person[myDataName] = myDataValue;
+      
+      function logProperty(propertyName) {
+        console.log(person[propertyName]);
+      }
+
+        logProperty("name");
+        // ["Bob", "Smith"]
+        logProperty("age");
+        // 32
+        
+
+    </script>
+  </body>
+
+</html>
