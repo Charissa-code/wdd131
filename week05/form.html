@@ -1,0 +1,82 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Review Form</title>
+  <meta name="author" content="Charissa Maes">
+  <meta name="description" content="This product review page has a form that asks a client to review a product using drop">
+  <meta name="" content="">
+  <script src="scripts/form.js" defer></script>
+  <link rel="stylesheet" href="styles/form.css">
+ </head>  
+
+  <body>
+      <form method="get" action="review.html" wf1>
+        <h1>Product Review Form</h1>
+       
+        <label>Product Name<select id="product" name="product" required>
+          <option value="" disabled selected>Select a Product...  
+          </option>
+        </select></label>
+      
+      <fieldset>
+        <legend>Overall Rating</legend>
+        <div class="star-rating">
+          <span class="star">
+            <label for="star-1">&#9733;</label>
+            <input type="radio" name="stars" id="star-1" value="1" required>
+          </span>
+
+          <span class="star">
+            <label for="star-2">&#9733;&#9733;</label>
+            <input type="radio" name="stars" id="star-2" value="2" required>
+          </span>
+
+          <span class="star">
+            <label for="star-3">&#9733;&#9733;&#9733;</label>
+            <input type="radio" name="stars" id="star-3" value="3" required>
+          </span>
+
+          <span class="star">
+            <label for="star-4">&#9733;&#9733;&#9733;&#9733;</label>  
+            <input type="radio" name="stars" id="star-4" value="4" required>
+          </span>
+
+          <span class="star">
+              <label for="star-5">&#9733;&#9733;&#9733;&#9733;&#9733;</label>
+              <input type="radio" name="stars" id="star-5" value="5" required>
+          </span>
+        </div>
+      </fieldset>  
+          
+      
+
+       
+        <label>Date of Installation<input type="date" id="date" name="date" required></label>
+
+        <fieldset>
+          <legend>Which features did you find useful in the product?
+          (Check all that apply)</legend>
+          <div class="checkbox"> 
+            <label><input type="checkbox" id="durability" name="durability" value="yes">Durability</label> 
+            <label><input type="checkbox" id="ease" name="ease" value="yes">Ease of Use</label>
+            <label><input type="checkbox" id="performance" name="performance" value="yes">Performance</label>
+            <label><input type="checkbox" id="design" name="design" value="yes">Design</label>
+          </div>
+        </fieldset>
+       
+        <label>Written Review<textarea id="review" name="review"></textarea></label>
+
+     
+        <label>Your Name (optional)<input type="text" id="name" name="name"></label>
+        
+        <input type="submit" value="Post Review">
+
+      </form>
+      <footer>
+        <p>&copy; <span id="currentyear"></span> Charissa Maes USA</p>
+        <p id="lastModified"></p>
+      </footer>
+ </body>
+ </html>
