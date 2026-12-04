@@ -13,7 +13,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
       rel="stylesheet">
     <link rel="stylesheet" href="styles/simpltrak.css">
-    <script src="scripts/simpltrak.js" defer></script>
+    <script src="scripts/stores.js" defer></script>
+    <script src="scripts/products.js" defer></script>
   </head>
 
   <body>
@@ -31,6 +32,36 @@
 
     <main>
       <h1>Products Information</h1>
+      <button id="add">Add Product</button>
+      
+      <form method="get" action="review.html" wf1>
+        <h2>Add Product</h2>
+        <fieldset>
+
+        <label>Product Name*: <input type="text" id="name" name="name"required></label>
+        <label class="size">Choose Sizes</label>
+            <div class="checkbox">
+              <label><input type="checkbox" id="sample" name="sample" value="yes">Sample Sized</label>
+              <label><input type="checkbox" id="standard" name="standard" value="yes">Standard 4.5oz.</label>
+            </div>
+          <label>Color: <input type="text" id="color" name="color"></label>
+          <label>Price: <input type="text" id="price" name="price"></label>
+          <label>SKU: <input type="text" id="sku" name="sku"></label>
+          <label>UPC: <input type="text" id="upc" name="upc"></label>
+          
+          <label>Sold At: <select id="store-select" name="store">
+            <option value="" disabled selected>Select a Store...
+            </option>
+          </select></label>
+          </fieldset>
+          
+       
+      
+        <input type="submit" value="Add New Product">
+      
+      </form>
+
+      <div class="products-grid"></div>
     </main>
 
 

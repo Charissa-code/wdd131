@@ -54,7 +54,7 @@ label {
 
 select {
   box-sizing: border-box;
-  font-size: large;
+  font-size: larger;
   width: 100%;
   padding: .5rem .8rem;
 }
