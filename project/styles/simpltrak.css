@@ -12,6 +12,7 @@
   --body-fonts: "Atkinson Hyperlegible", sans-serif;
   --reg: 400;
   --bold: 700;
+  --sm-page-padding: max(1rem, (100% - 1800px) /2);
   --page-padding: max(6rem, (100% - 1800px) /2); 
   --bl-button-background: linear-gradient(var(--bright-blue), #01070e);
   --wp-button-background: linear-gradient(var(--warm-peach), #8a1b02);
@@ -23,8 +24,8 @@ header {
   margin-top: .3rem;
   border-top: 4px solid var(--navy);
   border-bottom: 4px solid var(--warm-peach);
-  padding-inline: var(--page-padding);
-  padding-bottom: 1rem;
+  padding-inline: var(--sm-page-padding);
+  padding-bottom: .5rem;
  }
 
 .logo {
@@ -43,50 +44,62 @@ header {
   align-self: end;
   border: none;
   background-color: transparent;
-  grid-column: 2/3;
-
-  
+  grid-column: 2/3; 
 }
 
 #hamburger-menu::before {
   content: "≡";
   color: var(--navy);
-  
+}
+
+#hamburger-menu.show::before {
+  content: "x";
+  font-size: 2rem;
+  color: var(--navy);
 }
 
 nav {
   display: none;
-  width: 200px;
+  width: 100%;
+  grid-column: 2/3;
   grid-row: 2/3;
-  justify-content: right;
   align-items: center;
 }
 
 nav.show {
   display: block;
+  justify-items: right;
+ 
+}
+
+nav.show a {
+  display: block;
+  width: 70px;
+  margin-left: auto;
+
 }
 
 nav ul {
   justify-content: right;
-  padding-right: 100px;
+  /* padding-right: 100px; */
+  list-style: none;
 }
 
 nav a {
   display: block;
   color: var(--lt-beige);
-  justify-content: space-around;
-  padding: .3rem;
   text-align: center;
+  padding: .1rem .5rem;
+  margin-bottom: .2rem;
   text-decoration: none;
   border-radius: 6px;
   background-image: var(--bl-button-background);
-  margin-left: 1.5rem;
-  
+  list-style: none;
 }
 
 main {
   max-width: 1600px;
-  padding-inline: var(--page-padding);
+  padding-inline: var(--sm-page-padding);
   margin-inline: auto;
   font-size: clamp(2rem, 2vw, 3rem);
 }
@@ -95,7 +108,7 @@ h1 {
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   text-align: center;
   margin-top: 1.5rem;
-  color: var(--lt-beige)
+  color: var(--navy)
  }
 
  h2 {
@@ -108,13 +121,14 @@ h1 {
 }
 
 .home-intro {
+  font-size: 1.3rem;
   font-family: var(--body-fonts);
   text-align: center;
   margin: 1rem;
 }
 
 .cards {
-  width: clamp(250px, 70%, 400px);
+  width: clamp(250px, 90vw, 400px);
   justify-self: center;
 }
 
@@ -158,7 +172,7 @@ img {
     margin: 1.5rem 0;
     padding: .8rem;
 }
- /* *******************FORM***************** */
+/**********START FORM***********/
 form {
   background-color: var(--beige);
   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
@@ -194,7 +208,6 @@ label {
   width: 100%;
   padding: .5rem .8rem;
   color: var(--navy);
-
 }
 
 .checkbox label {
@@ -222,7 +235,7 @@ input[type="submit"] {
   justify-self: center;
   border: 2px solid var(--navy)
 }
-
+/*********END FORM*********/
 
 
 
@@ -281,7 +294,7 @@ footer {
   align-content: center;
   padding-top: .5rem;;
   padding-bottom: .5rem;
-  padding-inline: var(--page-padding);
+  padding-inline: var(--sm-page-padding);
   border-top: 4px solid var(--warm-peach);
   border-bottom: 4px solid var(--navy);
   font-size: clamp(1rem, 2vw, 2.5rem);
@@ -304,7 +317,7 @@ footer a {
   text-decoration: none;
   justify-self: center;
   border-radius: 6px;
-  background-image: var(--button-background);
+  background-image: var(--bl-button-background);
   width: 150px;
 }
 
@@ -321,12 +334,13 @@ footer a {
     display: none;
   }
 
-  nav {
+  nav.show {
     grid-column: 2/3;
     display: flex;
     width: 100%;
-    height: 50px;
+    height: 50px;;
     align-items: center;
+  
   }
   
   nav ul {
@@ -343,8 +357,11 @@ footer a {
     font-size: clamp(1rem, 3.5vw, 2rem);
   }
   
-  nav a {
-    width: clamp(110px, 13vw, 250px);
+  nav.show a {
+    justify-content: space-around;
+    text-align: center;
+    margin-left: 1.5rem;
+    width: clamp(110px, 13vw, 200px);
   }
 
 }
