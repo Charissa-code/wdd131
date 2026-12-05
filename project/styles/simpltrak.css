@@ -176,37 +176,45 @@ img {
 form {
   background-color: var(--beige);
   font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-  font-size: 1em;
+  font-size: clamp(1.2rem, 5vw, 2rem);
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: .5rem;
   max-width: 1000px;
-  min-width: 250px;
+  min-width: 280px;
+}
+
+form fieldset {
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 0;
 }
 
 form h2 {
   justify-self: center;
   color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 1.5rem;
 }
 
-input#name, input#color, input#price, input#sku, input#upc {
-  font-size: 1em;
+form input#name, form input#color, form input#price, form input#sku, form input#upc {
+  font-size: clamp(1.5rem, 5vw, 2rem);
   height: 50px;
   width: 100%;
   box-sizing: border-box;
 }
 
-label {
+form label {
   display: block;
   color: var(--navy);
   align-content: center;
-  padding: .6rem 1.5rem;
+  padding: .5rem;
 }
 
-#store-select {
+ #store-select {
   box-sizing: border-box;
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 5vw, 1.7rem);
   width: 100%;
-  padding: .5rem .8rem;
+  padding: .5rem .5rem;
   color: var(--navy);
 }
 
@@ -219,15 +227,15 @@ label {
 
 input[type="checkbox"] {
   width: 2rem;
-  min-height: 44px;
-  box-shadow: 5px var(--bright-blue);
+  min-height: 50px;
+   
 }
 
 input[type="submit"] {
   border-radius: 6px;
   background-image: var(--bl-button-background);
   color: var(--lt-beige);
-  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  font-size: clamp(1.5rem, 10vw, 2.5rem);
   display: block;
   margin: 2rem .6rem;
   width: 100%;
@@ -334,13 +342,12 @@ footer a {
     display: none;
   }
 
-  nav.show {
+  nav {
     grid-column: 2/3;
     display: flex;
     width: 100%;
     height: 50px;;
     align-items: center;
-  
   }
   
   nav ul {
@@ -357,7 +364,7 @@ footer a {
     font-size: clamp(1rem, 3.5vw, 2rem);
   }
   
-  nav.show a {
+  nav a {
     justify-content: space-around;
     text-align: center;
     margin-left: 1.5rem;
