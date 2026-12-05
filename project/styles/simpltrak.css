@@ -33,6 +33,7 @@ header {
   max-width: 100%;
   padding: 0 .2rem ;
   align-self: start;
+  box-shadow: none;
 }
 
 #hamburger-menu {
@@ -88,7 +89,6 @@ main {
   padding-inline: var(--page-padding);
   margin-inline: auto;
   font-size: clamp(2rem, 2vw, 3rem);
-  background-color: var(--navy);
 }
 
 h1 {
@@ -118,10 +118,18 @@ h1 {
   justify-self: center;
 }
 
+.cards section {
+  box-shadow: 0 5px 15px var(--navy);
+  transition-duration: 0.3s;
+  margin: 40px;
+}
+
 img {
   width: 100%;
   height: auto;
   max-width: 400px;
+  box-shadow: 0 5px 15px var(--navy);
+  transition-duration: 0.3s;
 }
 
 .prod-card-txt,
@@ -130,7 +138,7 @@ img {
   font-family: var(--body-fonts);
   font-size: 1rem;
   margin: 0 1rem 3rem 1rem;
-
+  color: var(--navy)
 }
 
 .txt-title {
