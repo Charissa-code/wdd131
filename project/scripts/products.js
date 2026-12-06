@@ -1,4 +1,6 @@
-const products = [
+//PRODUCT CARD ARRAY OBJECTS//
+
+let products = [
   {
     prodName: "Spicy Autumn Soap",
     prodSize: "4oz.",
@@ -81,6 +83,12 @@ const products = [
   },
 ]
 
+//CREATE PRODUCT CARDS//
+
+const savedProducts = JSON.parse(localStorage.getItem("products"));
+if (savedProducts) {
+  products = savedProducts;
+  }
 createProductCard(products);
 
 function createProductCard(filteredProduct) {
@@ -95,6 +103,14 @@ function createProductCard(filteredProduct) {
     const prodUPC = document.createElement("p");
     const soldAt = document.createElement("div");
     const prodImage = document.createElement("img");
+    
+    //since adding image is not required in form yet//
+    if (products.prodImage) {
+      productCard.prepend(prodImage);
+      prodImage.setAttribute("src", products.prodImage);
+      prodImage.setAttribute("alt", `${products.prodName}`);
+      prodImage.setAttribute("loading", "lazy");
+    }
 
     prodName.textContent = products.prodName;
     prodSize.innerHTML = `<span class="label">Size: </span> ${products.prodSize}`;
@@ -104,10 +120,62 @@ function createProductCard(filteredProduct) {
     prodUPC.innerHTML = `<span class="label">UPC: </span> ${products.prodUPC}`;
     soldAt.innerHTML = `<span class="label">Sold At: </span><ul>${products.soldAt.join("<br>")}`;
     
-    prodImage.setAttribute("src", products.prodImage);
-    prodImage.setAttribute("alt", `${products.prodName}`);
-    prodImage.setAttribute("loading", "lazy");
-    productCard.append(prodImage, prodName, prodSize, prodColor, prodPrice, prodSKU, prodUPC, soldAt);
+    productCard.append(prodName, prodSize, prodColor, prodPrice, prodSKU, prodUPC, soldAt);
     document.querySelector(".products-grid").appendChild(productCard);
   });
 }
+
+
+
+//PRODUCT FORM ACTIONS//
+const nameInput = document.querySelector("#name");
+const sampSzInput = document.querySelector("#sample");
+const stndSzInput = document.querySelector("#standard");
+const colorInput = document.querySelector("#color");
+const priceInput = document.querySelector("#price");
+const skuInput = document.querySelector("#sku");
+const upcInput = document.querySelector("#upc");
+
+const storesSelect = document.querySelector("#store-select");
+stores.forEach(function (store) {
+  const storeChoice = document.createElement("option")
+  storeChoice.textContent = `${store.storeName}`;
+  storeChoice.value = `${store.storeName}`;
+  storesSelect.append(storeChoice);
+  
+});
+
+const productForm = document.querySelector("#product-form");
+productForm.addEventListener("submit", () => {
+  const sizes = [];
+  if (sampSzInput.checked) {
+    sizes.push("sample");
+  }
+  if (stndSzInput.checked) {
+    sizes.push("standard");
+  }
+  const addedProduct = {
+    prodName: nameInput.value,
+    prodSize: sizes,
+    prodColor: colorInput.value,
+    prodPrice: Number(priceInput.value),
+    prodSKU: skuInput.value,
+    prodUPC: upcInput.value,
+    soldAt: [storesSelect.value],
+    }
+  products.push(addedProduct);
+  localStorage.setItem("products", JSON.stringify(products));
+  
+});
+
+//ADD PRODUCT FORM BUTTON//
+const prodFormBtn = document.querySelector("#product-form-btn");
+if (prodFormBtn) {
+  prodFormBtn.addEventListener("click", () => {
+    productForm.classList.toggle("show");
+  });
+}
+
+
+
+

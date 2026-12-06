@@ -159,7 +159,7 @@ img {
   font-weight: var(--bold);
 }
 
-#add {
+#product-form-btn {
     display: block;
     color: var(--lt-beige);
     justify-self: center;
@@ -172,6 +172,16 @@ img {
     margin: 1.5rem 0;
     padding: .8rem;
 }
+
+#product-form {
+  display: none;
+}
+
+#product-form.show {
+  display: block;
+}
+
+
 /**********START FORM***********/
 form {
   background-color: var(--beige);
@@ -212,7 +222,7 @@ form label {
 
  #store-select {
   box-sizing: border-box;
-  font-size: clamp(1rem, 5vw, 1.7rem);
+  font-size: 1rem;
   width: 100%;
   padding: .5rem .5rem;
   color: var(--navy);
@@ -248,7 +258,7 @@ input[type="submit"] {
 
 
 
-.products-grid {
+.products-grid, .stores-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 400px));
   grid-gap: 2.5rem;
@@ -258,7 +268,7 @@ input[type="submit"] {
   font-size: 1rem;
 }
 
-.products-grid section {
+.products-grid section, .stores-grid section {
   display: flex;
   flex-direction: column;
   box-shadow: 0 5px 15px var(--navy);
@@ -267,22 +277,22 @@ input[type="submit"] {
   padding-bottom: 1.5rem;
 }
 
-.products-grid p, .products-grid div {
+.products-grid p, .products-grid div, .stores-grid p, .stores-grid div {
   text-align: left;
   padding-left: 30px;
 }
 
-.products-grid h3 {
+.products-grid h3, .stores-grid h3 {
   text-align: center;
   padding: 20px;
 }
 
-.products-grid section:hover {
+.products-grid section:hover, .stores-grid section:hover {
   box-shadow: 0 10px 30px var(--navy);
   transform: scale(1.03);
 }
 
-.products-grid p {
+.products-grid p, .stores-grid p {
   margin: 0;
   line-height: 1.4;
 }
@@ -293,7 +303,6 @@ input[type="submit"] {
   width: 100%;
   aspect-ratio: 8/5;
   object-fit: cover;
-  
 
 }
 
@@ -328,9 +337,6 @@ footer a {
   background-image: var(--bl-button-background);
   width: 150px;
 }
-
-
-
 /* *********Medium Screen*********** */
 @media screen and (min-width: 550px) {
   .logo {
@@ -370,21 +376,12 @@ footer a {
     margin-left: 1.5rem;
     width: clamp(110px, 13vw, 200px);
   }
-
 }
-
-
-
-
-
 /* *********Large Screens*********** */
 @media screen and (min-width: 770px) {
-  
-
   .cards {
     min-width: clamp(770px, 80%, 1100px);
     grid-column: 1/2;
-
   }
 
   .product-card,
@@ -392,8 +389,6 @@ footer a {
   .scanner-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    
-  
   }
 
   .prod-img, 
@@ -405,7 +400,6 @@ footer a {
     justify-self: end;
     margin-top: 1.5rem;
     margin-bottom: 1.5rem;
-
   }
 
   .prod-card-txt,
@@ -415,5 +409,4 @@ footer a {
     margin: 1rem;
     align-self: center;
   }
-
 }

@@ -33,17 +33,17 @@
 
     <main>
       <h1>Products Information</h1>
-      <button id="add">Add Product</button>
+      <button id="product-form-btn">Add Product</button>
       
-      <form method="get" action="review.html" wf1>
+      <form id="product-form" method="get" action="products.html" >
         <h2>Add Product</h2>
         <fieldset>
 
-        <label>Product Name*: <input type="text" id="name" name="name"required></label>
+        <label>Product Name*: <input type="text" id="name" name="name" required></label>
         <label class="size">Choose Sizes</label>
             <div class="checkbox">
-              <label><input type="checkbox" id="sample" name="sample" value="yes">Sample Sized</label>
-              <label><input type="checkbox" id="standard" name="standard" value="yes">Standard 4.5oz.</label>
+              <label><input type="checkbox" id="sample" name="size" value="yes">Sample Sized</label>
+              <label><input type="checkbox" id="standard" name="size" value="yes">Standard 4.5oz.</label>
             </div>
           <label>Color: <input type="text" id="color" name="color"></label>
           <label>Price: <input type="text" id="price" name="price"></label>
@@ -58,7 +58,7 @@
           
        
       
-        <input type="submit" value="Add Product">
+        <input type="submit" value="Save Product">
       
       </form>
 
